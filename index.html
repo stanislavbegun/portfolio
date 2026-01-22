@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stanislav Begun - Digital Marketing Portfolio</title>
+    <style>
+        :root {
+            --color-primary: #FF006E;
+            --color-secondary: #8338EC;
+            --color-accent: #3A86FF;
+            --color-success: #06FFA5;
+            --color-warning: #FFBE0B;
+            
+            --bg-light: #FFFFFF;
+            --bg-light-secondary: #F5F5F5;
+            --text-light: #1A1A1A;
+            --text-light-secondary: #666666;
+            --border-light: #EEEEEE;
+            
+            --bg-dark: #0A0E27;
+            --bg-dark-secondary: #1A1F3A;
+            --text-dark: #FFFFFF;
+            --text-dark-secondary: #B0B0B0;
+            --border-dark: #2A2F4A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.light-theme {
+            background-color: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        body.dark-theme {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body.light-theme nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        body.dark-theme nav {
+            background-color: rgba(10, 14, 39, 0.95);
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        body.light-theme .nav-menu a {
+            color: var(--text-light);
+        }
+
+        body.dark-theme .nav-menu a {
+            color: var(--text-dark);
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-primary);
+        }
+
+        .theme-toggle {
+            width: 50px;
+            height: 26px;
+            border-radius: 13px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            padding: 0 3px;
+        }
+
+        body.light-theme .theme-toggle {
+            background-color: var(--text-light);
+        }
+
+        body.dark-theme .theme-toggle {
+            background-color: var(--text-dark);
+        }
+
+        .theme-toggle::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        body.light-theme .theme-toggle::after {
+            background-color: var(--bg-light);
+            transform: translateX(0);
+        }
+
+        body.dark-theme .theme-toggle::after {
+            background-color: var(--bg-dark);
+            transform: translateX(24px);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 60px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 2rem;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 20px 60px rgba(255, 0, 110, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            opacity: 0.85;
+            max-width: 500px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 0, 110, 0.4);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--color-primary);
+            background: transparent;
+        }
+
+        body.light-theme .btn-secondary {
+            color: var(--color-primary);
+        }
+
+        body.dark-theme .btn-secondary {
+            color: var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--color-primary);
+        }
+
+        body.light-theme .social-link {
+            color: var(--color-primary);
+        }
+
+        body.dark-theme .social-link {
+            color: var(--color-primary);
+        }
+
+        .social-link:hover {
+            background: var(--color-primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 2rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            opacity: 0.85;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        body.light-theme .stat-card {
+            background-color: var(--bg-light-secondary);
+            border: 1px solid var(--border-light);
+        }
+
+        body.dark-theme .stat-card {
+            background-color: var(--bg-dark-secondary);
+            border: 1px solid var(--border-dark);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            opacity: 0.7;
+        }
+
+        /* Cases Section */
+        .cases {
+            padding: 80px 2rem;
+        }
+
+        .case-card {
+            margin-bottom: 2rem;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        body.light-theme .case-card {
+            background-color: var(--bg-light-secondary);
+            border: 2px solid var(--border-light);
+        }
+
+        body.dark-theme .case-card {
+            background-color: var(--bg-dark-secondary);
+            border: 2px solid var(--border-dark);
+        }
+
+        .case-card:hover {
+            border-color: var(--color-primary);
+        }
+
+        .case-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 2rem 3rem;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s ease;
+            flex-wrap: wrap;
+        }
+
+        .case-header:hover {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.05), rgba(131, 56, 236, 0.05));
+        }
+
+        .case-logo {
+            height: 60px;
+            max-width: 180px;
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .case-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .case-meta h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+        }
+
+        .case-meta p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .case-summary {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .case-summary p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.85;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-summary strong {
+            color: var(--color-primary);
+        }
+
+        .case-toggle {
+            font-size: 1.2rem;
+            color: var(--color-primary);
+            font-weight: 700;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .case-toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .case-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0 3rem;
+        }
+
+        .case-content.open {
+            max-height: 3500px;
+            padding: 0 3rem 2rem 3rem;
+        }
+
+        .case-content h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-primary);
+        }
+
+        .case-content p {
+            line-height: 1.8;
+            opacity: 0.85;
+            margin-bottom: 1rem;
+        }
+
+        .case-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .case-content li {
+            line-height: 1.8;
+            opacity: 0.85;
+            margin-bottom: 0.5rem;
+        }
+
+        .results-table {
+            width: 100%;
+            margin-top: 1.5rem;
+            border-collapse: collapse;
+        }
+
+        .results-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid;
+        }
+
+        body.light-theme .results-table td {
+            border-color: var(--border-light);
+        }
+
+        body.dark-theme .results-table td {
+            border-color: var(--border-dark);
+        }
+
+        .results-table td:first-child {
+            font-weight: 600;
+            width: 40%;
+            color: var(--color-primary);
+        }
+
+        .results-table td:last-child {
+            text-align: right;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .case-conclusion {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-left: 4px solid var(--color-primary);
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.05), rgba(131, 56, 236, 0.05));
+            border-radius: 4px;
+        }
+
+        .case-conclusion p {
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 80px 2rem;
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.05), rgba(131, 56, 236, 0.05));
+        }
+
+        .skills-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        body.light-theme .skill-card {
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--border-light);
+        }
+
+        body.dark-theme .skill-card {
+            background-color: rgba(26, 31, 58, 0.7);
+            border: 1px solid var(--border-dark);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--color-primary);
+        }
+
+        .skill-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .skill-description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.85;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            background: var(--color-primary);
+            color: white;
+            font-weight: 500;
+        }
+
+        .experience-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .experience-item {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            border-left: 4px solid var(--color-primary);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        body.light-theme .experience-item {
+            background-color: rgba(245, 245, 245, 0.8);
+        }
+
+        body.dark-theme .experience-item {
+            background-color: rgba(26, 31, 58, 0.8);
+        }
+
+        .experience-item:hover {
+            transform: translateX(8px);
+        }
+
+        .exp-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-company {
+            font-size: 1.1rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .exp-period {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .exp-description {
+            line-height: 1.8;
+            opacity: 0.85;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid;
+        }
+
+        body.light-theme footer {
+            border-color: var(--border-light);
+        }
+
+        body.dark-theme footer {
+            border-color: var(--border-dark);
+        }
+
+        footer p {
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                padding: 40px 1.5rem;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .case-header {
+                padding: 1.5rem 1.5rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .case-content.open {
+                padding: 0 1.5rem 1.5rem 1.5rem;
+            }
+
+            .case-content {
+                padding: 0 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">SB</div>
+            <ul class="nav-menu">
+                <li><a onclick="scrollToSection('hero')">Главная</a></li>
+                <li><a onclick="scrollToSection('about')">Обо мне</a></li>
+                <li><a onclick="scrollToSection('cases')">Кейсы</a></li>
+                <li><a onclick="scrollToSection('skills')">Навыки</a></li>
+                <li><a onclick="scrollToSection('experience')">Опыт</a></li>
+                <li><a onclick="scrollToSection('contact')">Контакты</a></li>
+            </ul>
+            <button class="theme-toggle" onclick="toggleTheme()"></button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1>Станислав Бегун</h1>
+                <p class="hero-subtitle">Digital / Performance / Growth Marketing</p>
+                <p class="hero-description">Performance Marketing Manager с 1,5 годами опыта в разработке и оптимизации маркетинговых кампаний. В результате кампании привлекли 367K+ лидов и генерировали более $2,5M выручки для клиентов.</p>
+                
+                <div class="hero-cta">
+                    <a onclick="scrollToSection('contact')" class="btn btn-primary">Связаться со мной</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/12dc2f15-5934-4351-9a44-b2bcebb95d48" alt="Stanislav Begun">
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <p>Performance Marketing Manager с 1,5 годами опыта в разработке и оптимизации маркетинговых кампаний для B2B и B2C клиентов (SaaS, EdTech, e-commerce). Специализируюсь на работе с данными, построении стратегий привлечения и повышении эффективности digital-каналов.</p>
+                <p>В маркетинговом агентстве K.Target работал с кампаниями общим бюджетом $621K для крупных клиентов: анализировал результаты, формировал рекомендации по оптимизации стратегии и перераспределению ресурсов между каналами. В результате кампании привлекли 367K+ лидов и сгенерировали для клиентов более $2,5M выручки.</p>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">$2.5M+</div>
+                        <div class="stat-label">Выручка клиентов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">367K+</div>
+                        <div class="stat-label">Привлечено лидов</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">$621K</div>
+                        <div class="stat-label">Управляемых бюджетов</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cases Section -->
+        <section class="cases" id="cases">
+            <h2 class="section-title">Case Studies</h2>
+
+            <!-- Case 1: Zillow -->
+            <div class="case-card">
+                <div class="case-header" onclick="toggleCase(this)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/798ee604-a4d4-468b-8403-a661f07112f9" alt="Zillow" class="case-logo">
+                    <div class="case-summary">
+                        <div class="case-meta">
+                            <h3>Zillow</h3>
+                            <p>Платформа недвижимости (поиск, покупка, продажа, аренда)</p>
+                        </div>
+                        <p><strong>Задача:</strong> снизить CPL до $5 и привести больше качественных лидов из платного трафика.</p>
+                        <p><strong>Результат:</strong> CPL $0.62 (−87.6% к цели), 331K лидов, ROAS 5.8x при выручке $1.19M.</p>
+                    </div>
+                    <div class="case-toggle">▼</div>
+                </div>
+                <div class="case-content">
+                    <h4>Ситуация</h4>
+                    <p>Zillow обратилась в агентство с задачей привлечь пользователей, которые активно ищут недвижимость, при целевом CPL не выше $5. Медиакоманда запустила шесть платных каналов с разными сегментами и креативами. На верхнем уровне отчётов часть метрик выглядела приемлемо, но итоговая стоимость лида и вклад в выручку не соответствовали ожиданиям клиента.</p>
+                    
+                    <h4>Задача</h4>
+                    <p>Разобраться, какие каналы и сегменты действительно приводят целевых пользователей по приемлемой цене, какие расходуют бюджет без результата, и предложить конкретный план оптимизации: что усиливать, что отключать, как перестроить тестирование.</p>
+                    
+                    <h4>Моя роль</h4>
+                    <p>Я выступал как Marketing Analytics Specialist:</p>
+                    <ul>
+                        <li>собирал и очищал данные по всем шести каналам;</li>
+                        <li>сравнивал эффективность каналов и сегментов по CPC, CTR, частоте показов, CPL и выручке;</li>
+                        <li>искал закономерности и проблемы (выгорание аудиторий, завышенную частоту, слабые сегменты);</li>
+                        <li>готовил структурированные рекомендации для медиакоманды и аккаунта.</li>
+                    </ul>
+                    
+                    <h4>Действия</h4>
+                    <p>Я выгрузил детальные отчёты по каждому каналу и сегменту и построил сравнительные срезы:</p>
+                    <ul>
+                        <li>два канала давали CPC $0.55–$0.62 и CTR 1.78–3.04% — стабильный трафик и нормальная вовлечённость;</li>
+                        <li>два других — CPC $1.92–$1.96 и CTR 0.86–1.47% при заметно более высокой частоте показов;</li>
+                        <li>в части сегментов weekly frequency доходила до 27 показов на пользователя.</li>
+                    </ul>
+                    
+                    <p>Дальше я сегментировал аудитории по стадиям поиска недвижимости. На этой глубине стало видно:</p>
+                    <ul>
+                        <li>эффективные каналы лучше попадали в пользователей на ранней стадии поиска;</li>
+                        <li>неэффективные каналы многократно догоняли уже выгоревшую аудиторию, практически не давая новых конверсий.</li>
+                    </ul>
+                    
+                    <p>Я оформил выводы и рекомендации в виде отдельного документа и презентации:</p>
+                    <ul>
+                        <li>заморозить два неэффективных канала;</li>
+                        <li>70% их бюджета перераспределить на два наиболее результативных канала, внутри них — усилить лучшие сегменты;</li>
+                        <li>30% направить на тестирование новых сегментов в эффективных каналах (аудитории на ранних стадиях и смежные интересы);</li>
+                        <li>зафиксировать целевые пороги по frequency, выше которых кампании требуют пересмотра.</li>
+                    </ul>
+                    
+                    <p>Отдельно для клиента я описал, как распределяются пользователи по стадиям поиска в разных каналах и почему высокая частота показов по выгоревшей аудитории разрушает экономику кампаний. Эти рекомендации были согласованы с таргетологами и приняты.</p>
+                    
+                    <h4>Результаты</h4>
+                    <table class="results-table">
+                        <tr>
+                            <td><strong>CPL</strong></td>
+                            <td>$0,62 (на 87,6% лучше целевого $5)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ROAS</strong></td>
+                            <td>5,8x</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Лидов привлечено</strong></td>
+                            <td>331 248</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Выручка клиента</strong></td>
+                            <td>$1 188 541</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="case-conclusion">
+                        <p><strong>Итог:</strong> Кампания вышла в топ по эффективности в портфеле агентства за 2024–2025.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 2: Capella University -->
+            <div class="case-card">
+                <div class="case-header" onclick="toggleCase(this)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/3e7bdd71-fb38-4a95-b1c2-3b74ba78ee82" alt="Capella University" class="case-logo">
+                    <div class="case-summary">
+                        <div class="case-meta">
+                            <h3>Capella University</h3>
+                            <p>Платформа онлайн-образования (программы для взрослых студентов)</p>
+                        </div>
+                        <p><strong>Задача:</strong> выделиться на конкурентном рынке и улучшить качество лидов (конверсию в завершение программы).</p>
+                        <p><strong>Результат:</strong> CPL $7 (−30% к цели), конверсия завершения +35%, 32K лидов, выручка $708K.</p>
+                    </div>
+                    <div class="case-toggle">▼</div>
+                </div>
+                <div class="case-content">
+                    <h4>Ситуация</h4>
+                    <p>Capella University искала способ привлекать студентов на онлайн-программы при целевом CPL $10. Рынок был насыщен однотипной рекламой: многие конкуренты использовали либо сухие баннеры с ценами, либо эмоциональные видео про «поиск себя». На этом фоне:</p>
+                    <ul>
+                        <li>CPL оставался вблизи целевого уровня или выше;</li>
+                        <li>качество лидов было ниже желаемого: только 2.5–3% студентов завершали программу.</li>
+                    </ul>
+                    
+                    <h4>Задача</h4>
+                    <p>Найти такую связку форматов и сообщений, которая:</p>
+                    <ul>
+                        <li>выделит кампанию на фоне конкурентов;</li>
+                        <li>снизит CPL ниже $10;</li>
+                        <li>улучшит качество лидов, измеряемое конверсией в завершение программы.</li>
+                    </ul>
+                    
+                    <h4>Моя роль</h4>
+                    <p>Я был ответственен за аналитическую и стратегическую часть:</p>
+                    <ul>
+                        <li>проанализировал воронку от первого контакта до завершения обучения;</li>
+                        <li>изучил креативы и подходы конкурентов;</li>
+                        <li>сформулировал гипотезы по сочетанию форматов и сообщений;</li>
+                        <li>разработал план A/B-тестов по сегментам аудитории и метрикам оценки;</li>
+                        <li>передал медиакоманде чёткий сценарий тестирования.</li>
+                    </ul>
+                    
+                    <h4>Действия</h4>
+                    <p>Я начал с построения воронки: просмотр креатива → переход → регистрация → оплата → завершение программы. На данных увидел:</p>
+                    <ul>
+                        <li>видеокреативы хорошо привлекали внимание и клики, но давали более «случайных» лидов;</li>
+                        <li>статичные баннеры с конкретикой (стоимость, формат, сроки) приводили меньше кликов, но более мотивированных студентов.</li>
+                    </ul>
+                    
+                    <p>Отсюда родилась основная гипотеза: эффективнее не выбирать один формат, а выстроить последовательность — сначала видео для привлечения внимания, затем статичный оффер для конкретизации и конверсии.</p>
+                    
+                    <p>Я предложил медиакоманде план A/B-тестов:</p>
+                    <ul>
+                        <li>три ключевых сегмента: молодые специалисты 25–34, опытные профессионалы 35–44, аудитория с фокусом на карьерный рост;</li>
+                        <li>несколько стратегий по форматам: только видео, только статичные креативы, комбинация (сначала видео, затем статичный баннер с конкретным оффером);</li>
+                        <li>фиксированный набор метрик: CPL, конверсия в оплату, конверсия в завершение программы, ROAS.</li>
+                    </ul>
+                    
+                    <p>Результаты тестов показали, что комбинация «motion + static»:</p>
+                    <ul>
+                        <li>снижает CPL по сравнению с раздельным использованием форматов;</li>
+                        <li>даёт более высокую конверсию в оплату;</li>
+                        <li>повышает долю студентов, доводящих программу до конца.</li>
+                    </ul>
+                    
+                    <p>Эти выводы были оформлены в отчёт и презентацию для клиента и использованы как новая базовая стратегия.</p>
+                    
+                    <h4>Результаты</h4>
+                    <table class="results-table">
+                        <tr>
+                            <td><strong>CPL</strong></td>
+                            <td>$7 (на 30% ниже целевого $10)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ROAS</strong></td>
+                            <td>3x</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Лидов привлечено</strong></td>
+                            <td>32 107</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Конверсия в студентов</strong></td>
+                            <td>3,39% (270 студентов)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Выручка клиента</strong></td>
+                            <td>$708 122</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="case-conclusion">
+                        <p><strong>Итог:</strong> Самое важное — качество лидов возросла с 2.5–3% до 3.39%. Мы привлекали не просто «любопытных кликов», а людей, готовых действительно инвестировать в образование.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 3: Dental America -->
+            <div class="case-card">
+                <div class="case-header" onclick="toggleCase(this)">
+                    <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/701a7641-7a8d-4d92-86c6-ed2a8f2bcf0d" alt="Dental America" class="case-logo">
+                    <div class="case-summary">
+                        <div class="case-meta">
+                            <h3>Dental America</h3>
+                            <p>Поставщик стоматологического оборудования и материалов (B2B)</p>
+                        </div>
+                        <p><strong>Задача:</strong> привлечь владельцев клиник, сфокусировав коммуникацию на реальной ценности бренда.</p>
+                        <p><strong>Результат:</strong> CPL $48.64 (−51.4% к цели $100), 3,936 лидов, выручка $651K, ROAS 3.4x.</p>
+                    </div>
+                    <div class="case-toggle">▼</div>
+                </div>
+                <div class="case-content">
+                    <h4>Ситуация</h4>
+                    <p>Dental America — поставщик стоматологического оборудования для клиник. Цель кампаний — привлекать владельцев клиник и главных врачей с целевым CPL $100. На рынке конкуренты делали упор на спецификации, сертификаты, историю компании и сервис. При этом важное преимущество Dental America — цена на 15–25% ниже рынка при сопоставимом качестве — практически не использовалось в рекламных сообщениях.</p>
+                    
+                    <h4>Задача</h4>
+                    <p>Сфокусировать коммуникацию на реальной ценности для B2B-аудитории (экономия при сохранении качества), переработать подход к креативам и привести более целевых лидов при CPL ниже $100.</p>
+                    
+                    <h4>Моя роль</h4>
+                    <p>Я занимался аналитикой и формированием позиционирования в рамках digital-кампаний:</p>
+                    <ul>
+                        <li>проанализировал текущие креативы и посадочные страницы;</li>
+                        <li>изучил, как конкуренты подают цену и ценность продукта;</li>
+                        <li>проанализировал результаты существующих кампаний по CTR, CPL, конверсии в заявку и выручке;</li>
+                        <li>сформулировал гипотезы по новому сообщению и структуре креативов;</li>
+                        <li>предложил план A/B-тестов для медиакоманды.</li>
+                    </ul>
+                    
+                    <h4>Действия</h4>
+                    <p>Сначала я сравнил подходы в коммуникации:</p>
+                    <ul>
+                        <li>конкуренты одновременно говорили обо всём: спецификации, история, сертификаты, «качество», не фокусируясь на том, что действительно важно для владельца клиники;</li>
+                        <li>в наших креативах также было много деталей, но ценовое преимущество почти не было акцентировано.</li>
+                    </ul>
+                    
+                    <p>Затем я изучил результаты наших кампаний:</p>
+                    <ul>
+                        <li>какие формулировки и визуалы дают лучший CTR;</li>
+                        <li>какие связки креатив + сегмент приводят к более высокой конверсии в заявку;</li>
+                        <li>как реагирует аудитория на любое упоминание цены.</li>
+                    </ul>
+                    
+                    <p>Вывод: для этой аудитории главный вопрос — «как получить нужное оборудование и не переплатить», а не подробные технические спецификации на этапе первого контакта.</p>
+                    
+                    <p>Я предложил сменить акцент:</p>
+                    <ul>
+                        <li>вынести ценовое преимущество в центр сообщения;</li>
+                        <li>использовать static-баннеры с четырьмя ключевыми элементами: визуал нового продукта, прямое сравнение цен «наша цена vs рынок», гарантия, подтверждение качества;</li>
+                        <li>подробные характеристики перенести на лендинг и в коммуникацию с отделом продаж.</li>
+                    </ul>
+                    
+                    <p>Для проверки гипотезы я подготовил схему A/B-тестов:</p>
+                    <ul>
+                        <li>несколько вариантов формулировок ценового преимущества (процент экономии, конкретные цифры, разные форматы сравнения);</li>
+                        <li>тестирование по сегментам аудитории (тип клиники, регион, размер бизнеса);</li>
+                        <li>контрольный набор метрик: CTR, CPL, конверсия в лид, средний чек, выручка.</li>
+                    </ul>
+                    
+                    <p>По результатам тестов стало ясно, что креативы с прямым сравнением цен («$1,200 vs $1,800») дают:</p>
+                    <ul>
+                        <li>примерно на 40% более высокий CTR;</li>
+                        <li>лучшую конверсию в заявку;</li>
+                        <li>более качественные лиды по обратной связи от отдела продаж.</li>
+                    </ul>
+                    
+                    <p>Эти выводы легли в основу новой креативной стратегии для Dental America.</p>
+                    
+                    <h4>Результаты</h4>
+                    <table class="results-table">
+                        <tr>
+                            <td><strong>CPL</strong></td>
+                            <td>$48,64 (на 51,4% ниже целевого $100)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ROAS</strong></td>
+                            <td>3,4x</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Лидов привлечено</strong></td>
+                            <td>3 936</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Средний чек</strong></td>
+                            <td>$3 108</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Выручка клиента</strong></td>
+                            <td>$651 032</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="case-conclusion">
+                        <p><strong>Итог:</strong> Главное — мы привлекли не просто «кликов», а высококачественных B2B-лидов. Люди, которые поняли наше конкурентное преимущество и пришли, чтобы покупать.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills" id="skills">
+            <h2 class="section-title">Профессиональные навыки</h2>
+            
+            <div class="experience-section">
+                <h3 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--color-primary);">Квалификация и компетенции</h3>
+                
+                <div style="line-height: 1.8; opacity: 0.85; font-size: 1rem;">
+                    <p style="margin-bottom: 1.2rem;"><strong>Профессиональная квалификация в области маркетинга</strong> — Performance Marketing Analyst с 1.5+ годами опыта в анализе многоканальных кампаний и разработке data-driven стратегий на портфелях с бюджетами $600K+.</p>
+                    
+                    <p style="margin-bottom: 1.2rem;"><strong>Хороший опыт в разработке комплексных коммуникационных стратегий</strong> — Анализ взаимодействия между каналами (Google Ads, Meta Ads, Яндекс.Директ), выявление синергии и разработка рекомендаций по перераспределению бюджетов для максимизации ROI.</p>
+                    
+                    <p style="margin-bottom: 1.2rem;"><strong>Знания маркетинговых инструментов и умение анализировать трафик</strong> — Google Ads, Meta Ads, Яндекс.Директ — продвинутый анализ кампаний; Google Analytics 4, Tableau, Power BI — построение дашбордов и интерпретация данных; A/B тестирование, tracking, pixel setup, UTM параметры.</p>
+                    
+                    <p style="margin-bottom: 1.2rem;"><strong>Понимание экономики продукта (unit-анализ) и эффективности каналов (CAC, LTV, ROI)</strong> — Опыт работы с кампаниями, где требовалось снизить CAC на 40–50% без потери качества лидов; построение моделей unit-экономики; прогнозирование масштабируемости каналов на основе LTV и payback period; оценка реального вклада каждого канала в выручку.</p>
+                    
+                    <p style="margin-bottom: 1.2rem;"><strong>Изучение целевой аудитории (Custdev, CJM, JTBD)</strong> — Customer Development для выявления потребностей целевых сегментов; Customer Journey Mapping для определения критических точек drop-off; Jobs to Be Done для анализа функциональных и эмоциональных мотивов; психографическая сегментация аудитории.</p>
+                </div>
+
+                <h3 style="font-size: 1.4rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1.5rem; color: var(--color-primary);">Профессиональные качества</h3>
+                
+                <div style="line-height: 1.8; opacity: 0.85; font-size: 1rem;">
+                    <p style="margin-bottom: 1.2rem;"><strong>Отличные организаторские способности</strong> — Управление одновременным анализом 5–10 кампаний; структурирование сложных задач; доведение анализа до конкретных, actionable рекомендаций в режиме сжатых сроков без потери качества вывода.</p>
+                    
+                    <p style="margin-bottom: 1.2rem;"><strong>Отличные навыки коммуникации</strong> — Трансляция сложных данных в понятные для разных stakeholder'ов форматы; подготовка стратегических рекомендаций для клиентов и внутренних команд; влияние на решения через убедительное представление фактов, insights и их бизнес-импликаций.</p>
+                    
+                    <p><strong>Работа в команде в режиме многозадачности</strong> — Опыт сотрудничества с таргетологами, копирайтерами, дизайнерами, продакт-менеджерами; быстрая адаптация к изменениям приоритетов; готовность поддержать коллегу данными и insights в критичные моменты; нахождение оптимальных решений в кросс-функциональных проектах.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="about" id="experience">
+            <h2 class="section-title">Опыт работы и Образование</h2>
+            
+            <div class="experience-section">
+                <div class="experience-item">
+                    <div class="exp-title">Marketing Analytics Specialist & Project Coordinator</div>
+                    <div class="exp-company">K.Target</div>
+                    <div class="exp-period">Август 2024 — Декабрь 2025</div>
+                    <div class="exp-description">Разработка и оптимизация маркетинговых кампаний для B2B и B2C клиентов. Анализ результатов, формирование стратегических рекомендаций, управление проектами и координация между отделами. Работа с кампаниями общим бюджетом $621K, привлечение 367K+ лидов и генерация $2,5M+ выручки для клиентов.</div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="exp-title">Бакалавр</div>
+                    <div class="exp-company">Финансовый университет при Правительстве Российской Федерации</div>
+                    <div class="exp-period">2023 — 2027</div>
+                    <div class="exp-description">
+                        <strong>Факультет:</strong> Социальные науки и массовые коммуникации<br>
+                        <strong>Направление:</strong> Связи с общественностью в политике и бизнесе<br>
+                        <strong>Средний балл:</strong> 4.98
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="about" id="contact">
+            <h2 class="section-title">Контакты</h2>
+            <div class="about-content" style="text-align: center;">
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Готов обсудить новые проекты и возможности сотрудничества</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div style="padding: 1.5rem; border-radius: 12px; border: 2px solid var(--color-primary);">
+                        <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 0.5rem;">Telegram</p>
+                        <p style="font-size: 1.1rem; font-weight: 600;"><a href="https://t.me/stanislav_begun" style="color: var(--color-primary); text-decoration: none;">@stanislav_begun</a></p>
+                    </div>
+                    <div style="padding: 1.5rem; border-radius: 12px; border: 2px solid var(--color-primary);">
+                        <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 0.5rem;">Телефон</p>
+                        <p style="font-size: 1.1rem; font-weight: 600;"><a href="tel:+79019060826" style="color: var(--color-primary); text-decoration: none;">+7 901 906-08-26</a></p>
+                    </div>
+                    <div style="padding: 1.5rem; border-radius: 12px; border: 2px solid var(--color-primary);">
+                        <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 0.5rem;">Email</p>
+                        <p style="font-size: 1rem; font-weight: 600; word-break: break-all;"><a href="mailto:stanislavbegun005@gmail.com" style="color: var(--color-primary); text-decoration: none;">stanislavbegun005@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="hero-cta" style="justify-content: center;">
+                    <a href="https://t.me/stanislav_begun" class="btn btn-primary">Написать в Telegram</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Станислав Бегун. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Theme toggle
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('light-theme');
+            body.classList.toggle('dark-theme');
+            localStorage.setItem('theme', body.classList.contains('light-theme') ? 'light' : 'dark');
+        }
+
+        // Load saved theme
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.body.classList.remove('light-theme', 'dark-theme');
+            document.body.classList.add(savedTheme + '-theme');
+        });
+
+        // Smooth scroll
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Toggle case content
+        function toggleCase(header) {
+            const content = header.nextElementSibling;
+            const toggle = header.querySelector('.case-toggle');
+            
+            content.classList.toggle('open');
+            toggle.classList.toggle('open');
+        }
+
+        // Prevent localStorage in sandbox
+        if (typeof localStorage === 'undefined' || localStorage === null) {
+            const themeToggle = function() {
+                const body = document.body;
+                body.classList.toggle('light-theme');
+                body.classList.toggle('dark-theme');
+            };
+            window.toggleTheme = themeToggle;
+        }
+    </script>
+</body>
+</html>
